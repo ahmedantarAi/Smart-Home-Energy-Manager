@@ -1,0 +1,465 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="RLRV4De9YyE6se1Q0qJk">
+    <mxGraphModel dx="2843" dy="2475" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cls_Launcher" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;&lt;final&gt;&gt;&lt;br&gt;&lt;b&gt;Launcher&lt;/b&gt;" vertex="1">
+          <mxGeometry height="116" width="320" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Launcher_attr" parent="cls_Launcher" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(no fields)" vertex="1">
+          <mxGeometry height="24" width="320" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Launcher_line" parent="cls_Launcher" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="320" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Launcher_meth" parent="cls_Launcher" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- Launcher()&lt;br&gt;+ &lt;u&gt;main(args: String[]): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="42" width="320" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerProducer" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#000000;fontSize=12;" value="&lt;&lt;interface&gt;&gt;&lt;br&gt;&lt;b&gt;PowerProducer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="106" width="410" x="540" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerProducer_attr" parent="cls_PowerProducer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(no fields)" vertex="1">
+          <mxGeometry height="24" width="410" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerProducer_line" parent="cls_PowerProducer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#2E7D32;" value="" vertex="1">
+          <mxGeometry height="6" width="410" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerProducer_meth" parent="cls_PowerProducer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ generatePowerKw(hour: int, weather: String): double" vertex="1">
+          <mxGeometry height="32" width="410" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EnergyDevice" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#000000;fontSize=12;" value="&lt;&lt;abstract&gt;&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;EnergyDevice&lt;/i&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="420" width="460" x="1090" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EnergyDevice_attr" parent="cls_EnergyDevice" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- id: String&lt;br&gt;- name: String&lt;br&gt;- active: boolean&lt;br&gt;- dateAdded: Date" vertex="1">
+          <mxGeometry height="80" width="460" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EnergyDevice_line" parent="cls_EnergyDevice" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1565C0;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EnergyDevice_meth" parent="cls_EnergyDevice" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ EnergyDevice()&lt;br&gt;+ EnergyDevice(id: String, name: String)&lt;br&gt;# EnergyDevice(id: String, name: String, active: boolean)&lt;br&gt;+ turnOn(): void&lt;br&gt;+ turnOff(): void&lt;br&gt;+ isActive(): boolean&lt;br&gt;+ getId(): String / + setId(id: String): void&lt;br&gt;+ getName(): String / + setName(name: String): void&lt;br&gt;+ getDateAdded(): Date / + setDateAdded(dateAdded: Date): void&lt;br&gt;+ &lt;i&gt;getCurrentPowerKw(): double&lt;/i&gt;&lt;br&gt;- validateText(value: String, fieldName: String): void&lt;br&gt;+ toString(): String&lt;br&gt;+ equals(o: Object): boolean&lt;br&gt;+ hashCode(): int" vertex="1">
+          <mxGeometry height="288" width="460" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerConsumer" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#000000;fontSize=12;" value="&lt;&lt;interface&gt;&gt;&lt;br&gt;&lt;b&gt;PowerConsumer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="106" width="320" x="1690" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerConsumer_attr" parent="cls_PowerConsumer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(no fields)" vertex="1">
+          <mxGeometry height="24" width="320" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerConsumer_line" parent="cls_PowerConsumer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#2E7D32;" value="" vertex="1">
+          <mxGeometry height="6" width="320" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PowerConsumer_meth" parent="cls_PowerConsumer" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ consumePowerKw(): double" vertex="1">
+          <mxGeometry height="32" width="320" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SolarPanel" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;SolarPanel&lt;/b&gt;" vertex="1">
+          <mxGeometry height="410" width="470" x="80" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SolarPanel_attr" parent="cls_SolarPanel" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- &lt;u&gt;SUNRISE_HOUR: int = 6&lt;/u&gt;&lt;br&gt;- &lt;u&gt;SUNSET_HOUR: int = 18&lt;/u&gt;&lt;br&gt;- &lt;u&gt;MAX_CAPACITY_LIMIT_KW: double = 10000.0&lt;/u&gt;&lt;br&gt;- maxCapacityKw: double&lt;br&gt;- efficiency: double&lt;br&gt;- currentOutputKw: double" vertex="1">
+          <mxGeometry height="114" width="470" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SolarPanel_line" parent="cls_SolarPanel" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SolarPanel_meth" parent="cls_SolarPanel" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ SolarPanel()&lt;br&gt;+ SolarPanel(id, name, maxCapacityKw, efficiency)&lt;br&gt;+ turnOff(): void&lt;br&gt;+ previewPowerKw(hour: int, weather: String): double&lt;br&gt;+ generatePowerKw(hour: int, weather: String): double&lt;br&gt;+ getCurrentPowerKw(): double&lt;br&gt;+ getMaxCapacityKw(): double / + setMaxCapacityKw(double): void&lt;br&gt;+ getEfficiency(): double / + setEfficiency(double): void&lt;br&gt;+ getCurrentOutputKw(): double&lt;br&gt;- &lt;u&gt;validateCapacity(value: double): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;validateEfficiency(value: double): void&lt;/u&gt;&lt;br&gt;+ toString(): String" vertex="1">
+          <mxGeometry height="256" width="470" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryBank" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;BatteryBank&lt;/b&gt;" vertex="1">
+          <mxGeometry height="778" width="470" x="690" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryBank_attr" parent="cls_BatteryBank" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ &lt;u&gt;MIN_RESERVE_PERCENT: double = 10.0&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;MAX_RESERVE_PERCENT: double = 80.0&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;STATUS_IDLE: String&lt;/u&gt; / + &lt;u&gt;STATUS_CHARGING: String&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;STATUS_DISCHARGING: String&lt;/u&gt; / + &lt;u&gt;STATUS_FULL_STANDBY: String&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;STATUS_RESERVE_LIMIT: String&lt;/u&gt; / + &lt;u&gt;STATUS_DEPLETED: String&lt;/u&gt;&lt;br&gt;- &lt;u&gt;EPSILON: double&lt;/u&gt; / - &lt;u&gt;MAX_LIMIT: double&lt;/u&gt;&lt;br&gt;- capacityKwh: double&lt;br&gt;- currentChargeKwh: double&lt;br&gt;- maxOutputKw: double&lt;br&gt;- maxChargeRateKw: double&lt;br&gt;- reservePercentage: double&lt;br&gt;- efficiency: double&lt;br&gt;- currentPowerKw: double&lt;br&gt;- status: String" vertex="1">
+          <mxGeometry height="256" width="470" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryBank_line" parent="cls_BatteryBank" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryBank_meth" parent="cls_BatteryBank" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ BatteryBank()&lt;br&gt;+ BatteryBank(id, name, capKwh, initPct, maxOut, maxChg, resPct, eff)&lt;br&gt;+ turnOn(): void&lt;br&gt;+ turnOff(): void&lt;br&gt;+ charge(inputKwh: double): double&lt;br&gt;+ discharge(requestedKwh: double, emergency: boolean): double&lt;br&gt;+ getDeliverableKwh(emergency: boolean): double&lt;br&gt;+ getChargeHeadroomKwh(): double&lt;br&gt;+ getNeededToReserveKwh(): double&lt;br&gt;+ getChargePercentage(): double&lt;br&gt;+ getReserveFloorKwh(): double&lt;br&gt;+ markIdle(blackoutMode: boolean): void&lt;br&gt;+ resetToChargePercent(percent: double): void&lt;br&gt;+ getCurrentPowerKw(): double&lt;br&gt;+ getCapacityKwh(): double / + setCapacityKwh(double): void&lt;br&gt;+ getCurrentChargeKwh(): double / + setCurrentChargeKwh(double): void&lt;br&gt;+ getMaxOutputKw(): double / + setMaxOutputKw(double): void&lt;br&gt;+ getMaxChargeRateKw(): double / + setMaxChargeRateKw(double): void&lt;br&gt;+ getReservePercentage(): double / + setReservePercentage(double): void&lt;br&gt;+ getEfficiency(): double / + setEfficiency(double): void&lt;br&gt;+ getStatus(): String&lt;br&gt;- computeExhaustedStatus(emergency: boolean): String&lt;br&gt;- computeIdleStatus(blackoutMode: boolean): String&lt;br&gt;- &lt;u&gt;validatePositive(double, String): void&lt;/u&gt; / - &lt;u&gt;validateNonNegative(double, String): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;validatePercent(double): void&lt;/u&gt; / - &lt;u&gt;validateEfficiency(double): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;validateReserveRange(double): void&lt;/u&gt;&lt;br&gt;+ toString(): String" vertex="1">
+          <mxGeometry height="482" width="470" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Appliance" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#E3F2FD;strokeColor=#1565C0;fontColor=#000000;fontSize=12;" value="&lt;&lt;abstract&gt;&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Appliance&lt;/i&gt;&lt;/b&gt; (Comparable&amp;lt;Appliance&amp;gt;, Cloneable)" vertex="1">
+          <mxGeometry height="370" width="460" x="1330" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Appliance_attr" parent="cls_Appliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- &lt;u&gt;MAX_RATED_POWER_KW: double = 1000.0&lt;/u&gt;&lt;br&gt;- ratedPowerKw: double&lt;br&gt;- autoDisconnected: boolean" vertex="1">
+          <mxGeometry height="64" width="460" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Appliance_line" parent="cls_Appliance" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1565C0;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Appliance_meth" parent="cls_Appliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ Appliance()&lt;br&gt;+ Appliance(id: String, name: String, ratedPowerKw: double)&lt;br&gt;+ getRatedPowerKw(): double&lt;br&gt;+ setRatedPowerKw(ratedPowerKw: double): void&lt;br&gt;+ isAutoDisconnected(): boolean&lt;br&gt;+ setAutoDisconnected(autoDisconnected: boolean): void&lt;br&gt;+ consumePowerKw(): double&lt;br&gt;+ getCurrentPowerKw(): double&lt;br&gt;+ &lt;i&gt;isCritical(): boolean&lt;/i&gt;&lt;br&gt;+ compareTo(other: Appliance): int&lt;br&gt;+ clone(): Object&lt;br&gt;- validateRatedPower(powerKw: double): void&lt;br&gt;+ toString(): String" vertex="1">
+          <mxGeometry height="254" width="460" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_GridConnection" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;GridConnection&lt;/b&gt;" vertex="1">
+          <mxGeometry height="470" width="460" x="1930" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_GridConnection_attr" parent="cls_GridConnection" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- &lt;u&gt;EPSILON: double = 1e-9&lt;/u&gt;&lt;br&gt;- &lt;u&gt;MAX_VALUE_LIMIT: double = 1000000.0&lt;/u&gt;&lt;br&gt;- available: boolean&lt;br&gt;- maxMeterLoadKw: double&lt;br&gt;- pricePerKwh: double&lt;br&gt;- totalGridUsedKwh: double&lt;br&gt;- currentImportKw: double" vertex="1">
+          <mxGeometry height="132" width="460" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_GridConnection_line" parent="cls_GridConnection" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_GridConnection_meth" parent="cls_GridConnection" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ GridConnection()&lt;br&gt;+ GridConnection(maxMeterLoadKw: double, pricePerKwh: double)&lt;br&gt;+ drawPower(kw: double): double&lt;br&gt;+ isAvailable(): boolean / + setAvailable(available: boolean): void&lt;br&gt;+ getMaxMeterLoadKw(): double / + setMaxMeterLoadKw(double): void&lt;br&gt;+ getPricePerKwh(): double / + setPricePerKwh(double): void&lt;br&gt;+ getTotalGridUsedKwh(): double / + setTotalGridUsedKwh(double): void&lt;br&gt;+ getCurrentImportKw(): double&lt;br&gt;+ resetCurrentImport(): void&lt;br&gt;- &lt;u&gt;validatePositive(value: double, fieldName: String): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;validateNonNegative(value: double, fieldName: String): void&lt;/u&gt;&lt;br&gt;+ toString(): String&lt;br&gt;+ equals(o: Object): boolean&lt;br&gt;+ hashCode(): int" vertex="1">
+          <mxGeometry height="298" width="460" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SmartHome" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;SmartHome&lt;/b&gt;" vertex="1">
+          <mxGeometry height="860" width="890" x="2530" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SmartHome_attr" parent="cls_SmartHome" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ &lt;u&gt;STATUS_NORMAL: String&lt;/u&gt; / + &lt;u&gt;STATUS_BATTERY_FULL_STANDBY: String&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;STATUS_BATTERY_RESERVE_PROTECTED: String&lt;/u&gt; / + &lt;u&gt;STATUS_EMERGENCY_GRID_RECHARGE: String&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;STATUS_BLACKOUT_ACTIVE: String&lt;/u&gt; / + &lt;u&gt;STATUS_LOAD_SHEDDING: String&lt;/u&gt; / + &lt;u&gt;STATUS_TOTAL_SHUTDOWN: String&lt;/u&gt;&lt;br&gt;- &lt;u&gt;EPSILON: double&lt;/u&gt; / - &lt;u&gt;MAX_POWER_LIMIT_KW: double&lt;/u&gt;&lt;br&gt;- solarPanel: SolarPanel / - batteryBank: BatteryBank / - gridConnection: GridConnection&lt;br&gt;- appliances: ArrayList&amp;lt;Appliance&amp;gt; / - hourlyHistory: ArrayList&amp;lt;HourlySnapshot&amp;gt;&lt;br&gt;- eventLog: ArrayList&amp;lt;LogEntry&amp;gt;  (inner classes: LogEntry, FlowResult)&lt;br&gt;- currentHour: int / - dayNumber: int / - totalSimulatedHours: int&lt;br&gt;- currentWeather: String / - blackoutMode: boolean / - status: String / - co2FactorKgPerKwh: double&lt;br&gt;- totalSolarProducedKwh: double / - totalSolarToHomeKwh: double / - totalSolarToBatteryKwh: double&lt;br&gt;- totalBatteryToHomeKwh: double / - totalGridToHomeKwh: double / - totalGridToBatteryKwh: double&lt;br&gt;- totalCurtailedSolarKwh: double" vertex="1">
+          <mxGeometry height="236" width="890" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SmartHome_line" parent="cls_SmartHome" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="890" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SmartHome_meth" parent="cls_SmartHome" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ SmartHome()&lt;br&gt;+ SmartHome(solarPanel: SolarPanel, batteryBank: BatteryBank, gridConnection: GridConnection)&lt;br&gt;+ &lt;u&gt;createDefaultHome(): SmartHome&lt;/u&gt;&lt;br&gt;- populateDefaultAppliances(): void / - addOn(a: Appliance): void&lt;br&gt;+ addAppliance(a: Appliance): void / + removeAppliance(id: String): boolean / + findApplianceById(id: String): Appliance&lt;br&gt;+ toggleAppliance(id: String, on: boolean): void&lt;br&gt;+ updateAppliance(id: String, newName: String, newPowerKw: double, critical: boolean): Appliance&lt;br&gt;+ cloneAppliance(id: String): Appliance&lt;br&gt;+ applyEcoMode(): Appliance / + triggerBlackout(active: boolean): void&lt;br&gt;+ previewCurrentFlowSnapshot(): HourlySnapshot / + simulateHour(): HourlySnapshot&lt;br&gt;- calculateFlow(homeLoadKw: double, solarKw: double, gridOnline: boolean): FlowResult&lt;br&gt;- validateInstantCapacity(candidateLoadKw: double, appName: String): void&lt;br&gt;- shedExcessLoads(offGridLimitKw: double): ArrayList&amp;lt;String&amp;gt;&lt;br&gt;- buildSnapshot(hour, day, st, homeLoadKw, solarKw, f, shedNames): HourlySnapshot&lt;br&gt;- advanceClock(): void / - findApplianceIndex(id: String): int / - &lt;u&gt;joinNames(ArrayList&amp;lt;String&amp;gt;): String&lt;/u&gt; / - logEvent(sev, title, msg): void&lt;br&gt;+ updateSettings(solarCap, solarEff, batCap, batReserve, batMaxOut, batMaxChg, gridMaxLoad, flatPrice, co2): void&lt;br&gt;+ reset(): void / + restoreLoadedState(...): void&lt;br&gt;+ getTotalLoadKw(): double / + getCleanEnergyDeliveredKwh(): double / + getTotalHomeEnergyDeliveredKwh(): double&lt;br&gt;+ getCleanEnergyPercentage(): double / + getTotalGridImportedKwh(): double / + getGridImportCostEgp(): double&lt;br&gt;+ getBillBeforeSolarEgp(): double / + getTotalCostSavedEgp(): double / + getProjectedMonthlySavingsEgp(): double&lt;br&gt;+ getCo2PreventedKg(): double / + getSolarPanel(): SolarPanel / + getBatteryBank(): BatteryBank / + getGridConnection(): GridConnection&lt;br&gt;+ getAppliances(): ArrayList&amp;lt;Appliance&amp;gt; / + getHourlyHistory(): ArrayList&amp;lt;HourlySnapshot&amp;gt; / + getEventLog(): ArrayList&amp;lt;LogEntry&amp;gt;&lt;br&gt;+ getCurrentHour(): int / + getDayNumber(): int / + getTotalSimulatedHours(): int / + getCurrentWeather(): String / + setCurrentWeather(String): void&lt;br&gt;+ isBlackoutMode(): boolean / + getStatus(): String / + getCo2FactorKgPerKwh(): double / + setReservePercentage(double): void&lt;br&gt;+ getTotalSolarProducedKwh(): double / + getTotalSolarToHomeKwh(): double / + getTotalSolarToBatteryKwh(): double&lt;br&gt;+ getTotalBatteryToHomeKwh(): double / + getTotalGridToHomeKwh(): double / + getTotalGridToBatteryKwh(): double / + getTotalCurtailedSolarKwh(): double" vertex="1">
+          <mxGeometry height="584" width="890" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_CriticalAppliance" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;CriticalAppliance&lt;/b&gt;" vertex="1">
+          <mxGeometry height="136" width="450" x="120" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_CriticalAppliance_attr" parent="cls_CriticalAppliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(inherits fields from Appliance)" vertex="1">
+          <mxGeometry height="26" width="450" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_CriticalAppliance_line" parent="cls_CriticalAppliance" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="450" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_CriticalAppliance_meth" parent="cls_CriticalAppliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ CriticalAppliance()&lt;br&gt;+ CriticalAppliance(id: String, name: String, ratedPowerKw: double)&lt;br&gt;+ isCritical(): boolean" vertex="1">
+          <mxGeometry height="70" width="450" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_NonCriticalAppliance" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;NonCriticalAppliance&lt;/b&gt;" vertex="1">
+          <mxGeometry height="136" width="470" x="710" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_NonCriticalAppliance_attr" parent="cls_NonCriticalAppliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(inherits fields from Appliance)" vertex="1">
+          <mxGeometry height="26" width="470" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_NonCriticalAppliance_line" parent="cls_NonCriticalAppliance" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="470" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_NonCriticalAppliance_meth" parent="cls_NonCriticalAppliance" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ NonCriticalAppliance()&lt;br&gt;+ NonCriticalAppliance(id: String, name: String, ratedPowerKw: double)&lt;br&gt;+ isCritical(): boolean" vertex="1">
+          <mxGeometry height="70" width="470" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Weather" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;&lt;final&gt;&gt;&lt;br&gt;&lt;b&gt;Weather&lt;/b&gt;" vertex="1">
+          <mxGeometry height="256" width="420" x="1330" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Weather_attr" parent="cls_Weather" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ &lt;u&gt;SUNNY: String = &quot;SUNNY&quot;&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;CLOUDY: String = &quot;CLOUDY&quot;&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;RAINY: String = &quot;RAINY&quot;&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;SUNNY_MULTIPLIER: double = 1.0&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;CLOUDY_MULTIPLIER: double = 0.45&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;RAINY_MULTIPLIER: double = 0.15&lt;/u&gt;" vertex="1">
+          <mxGeometry height="110" width="420" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Weather_line" parent="cls_Weather" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="420" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Weather_meth" parent="cls_Weather" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- Weather()&lt;br&gt;+ &lt;u&gt;getMultiplier(weather: String): double&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;getDisplayName(weather: String): String&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;isValid(weather: String): boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;values(): String[]&lt;/u&gt;" vertex="1">
+          <mxGeometry height="94" width="420" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HourlySnapshot" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;b&gt;HourlySnapshot&lt;/b&gt;" vertex="1">
+          <mxGeometry height="550" width="1520" x="2500" y="1700" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HourlySnapshot_attr" parent="cls_HourlySnapshot" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- hour: int / - dayNumber: int / - weather: String / - blackoutMode: boolean&lt;br&gt;- status: String / - statusMessage: String&lt;br&gt;- homeLoadKw: double / - solarProducedKw: double&lt;br&gt;- solarToHomeKwh: double / - solarToBatteryKwh: double / - batteryToHomeKwh: double&lt;br&gt;- gridToHomeKwh: double / - gridToBatteryKwh: double / - curtailedSolarKwh: double&lt;br&gt;- batterySocPercent: double&lt;br&gt;- shedApplianceNames: ArrayList&amp;lt;String&amp;gt;" vertex="1">
+          <mxGeometry height="140" width="1520" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HourlySnapshot_line" parent="cls_HourlySnapshot" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="1520" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HourlySnapshot_meth" parent="cls_HourlySnapshot" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ HourlySnapshot(hour, dayNumber, weather, blackoutMode, status, statusMessage, homeLoadKw, solarProducedKw, solarToHomeKwh, solarToBatteryKwh, batteryToHomeKwh, gridToHomeKwh, gridToBatteryKwh, curtailedSolarKwh, batterySocPercent, shedApplianceNames)&lt;br&gt;+ getHour(): int / + getDayNumber(): int / + getWeather(): String&lt;br&gt;+ isBlackoutMode(): boolean / + getStatus(): String / + getStatusMessage(): String&lt;br&gt;+ getHomeLoadKw(): double / + getSolarProducedKw(): double&lt;br&gt;+ getSolarToHomeKwh(): double / + getSolarToBatteryKwh(): double / + getBatteryToHomeKwh(): double&lt;br&gt;+ getGridToHomeKwh(): double / + getGridToBatteryKwh(): double / + getCurtailedSolarKwh(): double&lt;br&gt;+ getBatterySocPercent(): double / + getShedApplianceNames(): ArrayList&amp;lt;String&amp;gt;&lt;br&gt;+ toString(): String" vertex="1">
+          <mxGeometry height="370" width="1520" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HomeFileManager" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;&lt;final&gt;&gt;&lt;br&gt;&lt;b&gt;HomeFileManager&lt;/b&gt;" vertex="1">
+          <mxGeometry height="246" width="700" x="120" y="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HomeFileManager_attr" parent="cls_HomeFileManager" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ &lt;u&gt;SAVE_HEADER: String = &quot;# SMART-HOME-SAVE-V1&quot;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="26" width="700" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HomeFileManager_line" parent="cls_HomeFileManager" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="8" width="700" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HomeFileManager_meth" parent="cls_HomeFileManager" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- HomeFileManager()&lt;br&gt;+ &lt;u&gt;saveState(home: SmartHome, file: File): void&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;loadState(home: SmartHome, file: File): void&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;exportSdgReport(home: SmartHome, file: File): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseApplianceLine(line: String): Appliance&lt;/u&gt;&lt;br&gt;- &lt;u&gt;validateLoadedValues(...): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseDouble(text: String, fieldName: String): double&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseInt(text: String, fieldName: String): int&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseBoolean(text: String, fieldName: String): boolean&lt;/u&gt;" vertex="1">
+          <mxGeometry height="168" width="700" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_OverloadException" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFEBEE;strokeColor=#B71C1C;fontColor=#000000;fontSize=12;" value="&lt;&lt;exception&gt;&gt;&lt;br&gt;&lt;b&gt;OverloadException&lt;/b&gt; (extends Exception)" vertex="1">
+          <mxGeometry height="132" width="480" x="1040" y="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_OverloadException_attr" parent="cls_OverloadException" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- excessLoadKw: double" vertex="1">
+          <mxGeometry height="28" width="480" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_OverloadException_line" parent="cls_OverloadException" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#B71C1C;" value="" vertex="1">
+          <mxGeometry height="8" width="480" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_OverloadException_meth" parent="cls_OverloadException" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ OverloadException(message: String, excessLoadKw: double)&lt;br&gt;+ getExcessLoadKw(): double" vertex="1">
+          <mxGeometry height="52" width="480" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryDepletedException" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFEBEE;strokeColor=#B71C1C;fontColor=#000000;fontSize=12;" value="&lt;&lt;exception&gt;&gt;&lt;br&gt;&lt;b&gt;BatteryDepletedException&lt;/b&gt; (extends Exception)" vertex="1">
+          <mxGeometry height="114" width="460" x="1740" y="2410" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryDepletedException_attr" parent="cls_BatteryDepletedException" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(no fields)" vertex="1">
+          <mxGeometry height="26" width="460" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryDepletedException_line" parent="cls_BatteryDepletedException" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#B71C1C;" value="" vertex="1">
+          <mxGeometry height="8" width="460" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_BatteryDepletedException_meth" parent="cls_BatteryDepletedException" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="+ BatteryDepletedException(message: String)" vertex="1">
+          <mxGeometry height="36" width="460" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MainApp" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=12;" value="&lt;&lt;final&gt;&gt;&lt;br&gt;&lt;b&gt;MainApp&lt;/b&gt;" vertex="1">
+          <mxGeometry height="284" width="560" x="2580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MainApp_attr" parent="cls_MainApp" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="(no fields)" vertex="1">
+          <mxGeometry height="24" width="560" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MainApp_line" parent="cls_MainApp" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="560" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_MainApp_meth" parent="cls_MainApp" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=4;spacingBottom=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontColor=#000000;fontSize=12;html=1;whiteSpace=wrap;" value="- MainApp()&lt;br&gt;+ &lt;u&gt;main(args: String[]): void&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;launchApp(args: String[]): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;printMenu(home: SmartHome): void&lt;/u&gt; / - &lt;u&gt;printStatus(home: SmartHome): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;printSnapshot(s: HourlySnapshot): void&lt;/u&gt; / - &lt;u&gt;printAppliances(home: SmartHome): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;handleToggleAppliance(home: SmartHome, scanner: Scanner): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;handleAddAppliance(home: SmartHome, scanner: Scanner): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;handleRemoveAppliance(home: SmartHome, scanner: Scanner): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;handleChangeWeather(home: SmartHome, scanner: Scanner): void&lt;/u&gt;&lt;br&gt;- &lt;u&gt;printKpis(home: SmartHome): void&lt;/u&gt;" vertex="1">
+          <mxGeometry height="210" width="560" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dep_launcher_main" edge="1" parent="1" source="cls_Launcher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_MainApp" value="starts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="40" />
+              <mxPoint x="2860" y="40" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_main_home" edge="1" parent="1" source="cls_MainApp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_SmartHome" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2860" y="440" />
+              <mxPoint x="2860" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_solar" edge="1" parent="1" source="cls_SolarPanel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;fontColor=#1565C0;" target="cls_EnergyDevice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="570" />
+              <mxPoint x="1200" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_bat" edge="1" parent="1" source="cls_BatteryBank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;fontColor=#1565C0;" target="cls_EnergyDevice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="570" />
+              <mxPoint x="1320" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_app" edge="1" parent="1" source="cls_Appliance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;fontColor=#1565C0;" target="cls_EnergyDevice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="570" />
+              <mxPoint x="1440" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_crit" edge="1" parent="1" source="cls_CriticalAppliance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;fontColor=#1565C0;" target="cls_Appliance">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="345" y="1595" />
+              <mxPoint x="1510" y="1595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_inh_noncrit" edge="1" parent="1" source="cls_NonCriticalAppliance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;fontColor=#1565C0;" target="cls_Appliance">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="1620" />
+              <mxPoint x="1600" y="1620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_imp_producer" edge="1" parent="1" source="cls_SolarPanel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#2E7D32;strokeWidth=1.5;fontColor=#2E7D32;" target="cls_PowerProducer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="605" />
+              <mxPoint x="745" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_imp_consumer" edge="1" parent="1" source="cls_Appliance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#2E7D32;strokeWidth=1.5;fontColor=#2E7D32;" target="cls_PowerConsumer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1640" y="605" />
+              <mxPoint x="1850" y="605" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_solar" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;strokeColor=#B71C1C;strokeWidth=1.5;fontColor=#B71C1C;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_SolarPanel" value="1 solarPanel (1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2620" y="625" />
+              <mxPoint x="440" y="625" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_bat" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;strokeColor=#B71C1C;strokeWidth=1.5;fontColor=#B71C1C;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_BatteryBank" value="1 batteryBank (1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2680" y="645" />
+              <mxPoint x="1080" y="645" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_app" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;strokeColor=#B71C1C;strokeWidth=1.5;fontColor=#B71C1C;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_Appliance" value="1 appliances (0..*)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2740" y="662" />
+              <mxPoint x="1720" y="662" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_grid" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;strokeColor=#B71C1C;strokeWidth=1.5;fontColor=#B71C1C;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_GridConnection" value="1 gridConnection (1)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2460" y="900" />
+              <mxPoint x="2460" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_comp_snap" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;strokeColor=#B71C1C;strokeWidth=1.5;fontColor=#B71C1C;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_HourlySnapshot" value="1 hourlyHistory (0..*)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dep_solar_weather" edge="1" parent="1" source="cls_SolarPanel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_Weather" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="1570" />
+              <mxPoint x="1470" y="1570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_home_weather" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_Weather" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2580" y="1570" />
+              <mxPoint x="1630" y="1570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_grid_overload" edge="1" parent="1" source="cls_GridConnection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_OverloadException" value="throws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2160" y="2300" />
+              <mxPoint x="1220" y="2300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_home_overload" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_OverloadException" value="throws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2620" y="1615" />
+              <mxPoint x="2260" y="1615" />
+              <mxPoint x="2260" y="2330" />
+              <mxPoint x="1360" y="2330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_home_depleted" edge="1" parent="1" source="cls_SmartHome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_BatteryDepletedException" value="throws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2670" y="1640" />
+              <mxPoint x="2320" y="1640" />
+              <mxPoint x="2320" y="2360" />
+              <mxPoint x="1970" y="2360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_io_crit" edge="1" parent="1" source="cls_HomeFileManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_CriticalAppliance" value="creates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dep_io_noncrit" edge="1" parent="1" source="cls_HomeFileManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_NonCriticalAppliance" value="creates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="2300" />
+              <mxPoint x="945" y="2300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_io_weather" edge="1" parent="1" source="cls_HomeFileManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_Weather" value="uses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="2240" />
+              <mxPoint x="1540" y="2240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dep_io_home" edge="1" parent="1" source="cls_HomeFileManager" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#546E7A;strokeWidth=1.5;fontColor=#546E7A;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cls_SmartHome" value="saves / loads">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="2690" />
+              <mxPoint x="2420" y="2690" />
+              <mxPoint x="2420" y="1460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_box" parent="1" style="swimlane;fontStyle=1;startSize=32;collapsible=0;html=1;whiteSpace=wrap;fillColor=#F8FAFC;strokeColor=#000000;fontColor=#000000;fontSize=12;container=1;swimlaneFillColor=#FFFFFF;" value="Legend" vertex="1">
+          <mxGeometry height="230" width="660" x="3540" y="-140" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_rel_title" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=12;" value="&lt;b&gt;Relationships&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="160" x="16" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_cls_title" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=12;" value="&lt;b&gt;Class Types&lt;/b&gt;" vertex="1">
+          <mxGeometry height="22" width="160" x="410" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_div" parent="legend_box" style="line;strokeWidth=1;direction=south;html=1;strokeColor=#CBD5E1;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="170" width="10" x="388" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow_inh" edge="1" parent="legend_box" style="endArrow=block;endFill=0;html=1;strokeColor=#1565C0;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="88" as="sourcePoint" />
+            <mxPoint x="92" y="88" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_lbl_inh" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Inheritance (extends)" vertex="1">
+          <mxGeometry height="24" width="260" x="104" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow_imp" edge="1" parent="legend_box" style="dashed=1;endArrow=block;endFill=0;html=1;strokeColor=#2E7D32;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="124" as="sourcePoint" />
+            <mxPoint x="92" y="124" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_lbl_imp" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Implementation (implements)" vertex="1">
+          <mxGeometry height="24" width="260" x="104" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow_comp" edge="1" parent="legend_box" style="startArrow=diamondThin;startFill=1;endArrow=open;endFill=0;html=1;strokeColor=#B71C1C;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="160" as="sourcePoint" />
+            <mxPoint x="92" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_lbl_comp" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Composition (has-a)" vertex="1">
+          <mxGeometry height="24" width="260" x="104" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow_dep" edge="1" parent="legend_box" style="dashed=1;endArrow=open;endFill=0;html=1;strokeColor=#546E7A;strokeWidth=1.5;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="18" y="196" as="sourcePoint" />
+            <mxPoint x="92" y="196" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_lbl_dep" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Dependency (uses / throws / creates / starts)" vertex="1">
+          <mxGeometry height="24" width="276" x="104" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_sw_iface" parent="legend_box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="18" width="28" x="410" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl_iface" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Interface" vertex="1">
+          <mxGeometry height="24" width="195" x="448" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_sw_abs" parent="legend_box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="18" width="28" x="410" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl_abs" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Abstract Class" vertex="1">
+          <mxGeometry height="24" width="195" x="448" y="111" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_sw_exc" parent="legend_box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#B71C1C;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="18" width="28" x="410" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl_exc" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Exception" vertex="1">
+          <mxGeometry height="24" width="195" x="448" y="147" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_sw_conc" parent="legend_box" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.2;" value="" vertex="1">
+          <mxGeometry height="18" width="28" x="410" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_lbl_conc" parent="legend_box" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#000000;fontSize=11;" value="Concrete / Utility Class" vertex="1">
+          <mxGeometry height="24" width="195" x="448" y="183" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

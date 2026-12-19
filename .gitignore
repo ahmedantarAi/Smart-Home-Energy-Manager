@@ -1,0 +1,12 @@
+﻿target/
+node_modules/
+dist/
+build/
+.idea/
+.vscode/
+*.class
+*.log
+*.mp4
+*.mov
+*.tmp
+.DS_Store

@@ -1,0 +1,1090 @@
+/* ============================================================================
+ * Smart Home Energy & Solar Manager — Commercial Light Eco-Dashboard Theme
+ * Palette:
+ *   Background:      #F6F8FA
+ *   White Card:      #FFFFFF (radius 16px, border #E2E8F0)
+ *   Primary Green:   #10B981
+ *   Solar Accent:    #F59E0B
+ *   Battery Accent:  #3B82F6
+ *   Grid Accent:     #475569
+ *   Error/Blackout:  #EF4444
+ *   Primary Text:    #1E293B
+ *   Secondary Text:  #64748B
+ * ============================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F6F8FA;
+    -fx-text-fill: #1E293B;
+}
+
+.app-root {
+    -fx-background-color: #F6F8FA;
+}
+
+/* ==================== SCROLL PANES & SCROLLBARS ==================== */
+
+.main-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #F6F8FA;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.main-scroll > .viewport {
+    -fx-background-color: #F6F8FA;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 6px;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94A3B8;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* ==================== HEADER BAR ==================== */
+
+.header-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 16 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 10, 0, 0, 2);
+}
+
+.header-bar-blackout {
+    -fx-background-color: linear-gradient(to right, #FEF2F2, #FFFFFF 35%, #FEF2F2);
+    -fx-border-color: transparent transparent #FCA5A5 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.brand-icon-wrap {
+    -fx-background-color: linear-gradient(to bottom right, #10B981, #059669);
+    -fx-background-radius: 10px;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-width: 34px;
+    -fx-max-height: 34px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.28), 8, 0, 0, 2);
+}
+
+.brand-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.brand-subtitle {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #64748B;
+}
+
+.sdg-pill {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #A7F3D0;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 3 8 3 7;
+}
+
+.sdg-pill-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #047857;
+}
+
+.clock-pill {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 4 10 4 10;
+}
+
+.clock-time {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.clock-date {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #64748B;
+}
+
+.location-pill {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 4 10 4 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1D4ED8;
+}
+
+/* Segmented Weather Pills */
+.segmented-control {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 10px;
+    -fx-padding: 2.5;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+}
+
+.weather-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8 4 8;
+    -fx-graphic-text-gap: 4;
+    -fx-cursor: hand;
+}
+
+.header-btn {
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12px;
+}
+
+.weather-btn:hover {
+    -fx-text-fill: #1E293B;
+    -fx-background-color: rgba(255, 255, 255, 0.65);
+}
+
+.weather-btn-active-sunny {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #B45309;
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.20), 6, 0, 0, 1);
+}
+
+.weather-btn-active-cloudy {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #334155;
+    -fx-effect: dropshadow(gaussian, rgba(71, 85, 105, 0.16), 6, 0, 0, 1);
+}
+
+.weather-btn-active-rainy {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1D4ED8;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.20), 6, 0, 0, 1);
+}
+
+/* ==================== LEFT NAVIGATION RAIL ==================== */
+
+.nav-rail {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent #E2E8F0 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 16 10 16 10;
+    -fx-pref-width: 184px;
+    -fx-min-width: 176px;
+}
+
+.nav-section-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #94A3B8;
+    -fx-padding: 10 10 4 10;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 11px;
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 12 10 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #1E293B;
+}
+
+.nav-btn-active {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-border-color: #A7F3D0;
+    -fx-border-radius: 11px;
+    -fx-border-width: 1;
+}
+
+.nav-btn-active:hover {
+    -fx-background-color: #D1FAE5;
+    -fx-text-fill: #065F46;
+}
+
+.nav-action-btn {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12 8 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 9;
+    -fx-cursor: hand;
+}
+
+.nav-action-btn:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #CBD5E1;
+}
+
+.nav-status-card {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 10 12 10 12;
+}
+
+/* ==================== CARDS & TYPOGRAPHY ==================== */
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.045), 14, 0, 0, 3);
+}
+
+.card-subtle {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+
+.page-title {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748B;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.section-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748B;
+}
+
+.metric-caption {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748B;
+}
+
+/* ==================== BUTTONS ==================== */
+
+.btn-primary {
+    -fx-background-color: #10B981;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.25), 8, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #059669;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #047857;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 13 7 13;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 6;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #94A3B8;
+}
+
+.btn-secondary:disabled {
+    -fx-opacity: 0.5;
+}
+
+.btn-eco {
+    -fx-background-color: linear-gradient(to right, #10B981, #059669);
+    -fx-background-radius: 11px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.28), 10, 0, 0, 2);
+}
+
+.btn-eco:hover {
+    -fx-background-color: linear-gradient(to right, #059669, #047857);
+}
+
+.btn-blackout {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FCA5A5;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7;
+}
+
+.btn-blackout:hover {
+    -fx-background-color: #FEE2E2;
+    -fx-border-color: #F87171;
+}
+
+.btn-blackout-active {
+    -fx-background-color: #EF4444;
+    -fx-border-color: #DC2626;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 7;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.38), 12, 0, 0, 2);
+}
+
+.btn-blackout-active:hover {
+    -fx-background-color: #DC2626;
+}
+
+.btn-icon-ghost {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+    -fx-text-fill: #64748B;
+}
+
+.btn-icon-ghost:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #1E293B;
+}
+
+.btn-danger-ghost {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+    -fx-text-fill: #EF4444;
+}
+
+.btn-danger-ghost:hover {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+}
+
+/* Preset Pills */
+.preset-pill {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-text-fill: #475569;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+}
+
+.preset-pill:hover {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1E293B;
+}
+
+.preset-pill-active {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #3B82F6;
+    -fx-text-fill: #1D4ED8;
+}
+
+/* ==================== STATUS PILLS ==================== */
+
+.status-pill {
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.status-pill-normal {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #A7F3D0;
+    -fx-text-fill: #047857;
+}
+
+.status-pill-info {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-text-fill: #1D4ED8;
+}
+
+.status-pill-warning {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #FDE68A;
+    -fx-text-fill: #B45309;
+}
+
+.status-pill-error {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FCA5A5;
+    -fx-text-fill: #DC2626;
+}
+
+.status-pill-neutral {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #CBD5E1;
+    -fx-text-fill: #475569;
+}
+
+/* ==================== KPI CARDS ==================== */
+
+.kpi-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1;
+    -fx-padding: 15 16 15 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 10, 0, 0, 2);
+}
+
+.kpi-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.kpi-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.kpi-subtitle {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748B;
+}
+
+.kpi-icon-badge {
+    -fx-background-radius: 11px;
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-alignment: center;
+}
+
+.kpi-badge-green {
+    -fx-background-color: #ECFDF5;
+}
+
+.kpi-badge-solar {
+    -fx-background-color: #FFFBEB;
+}
+
+.kpi-badge-battery {
+    -fx-background-color: #EFF6FF;
+}
+
+.kpi-badge-grid {
+    -fx-background-color: #F1F5F9;
+}
+
+.kpi-badge-red {
+    -fx-background-color: #FEF2F2;
+}
+
+.kpi-progress-bar {
+    -fx-pref-height: 6px;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.kpi-progress-bar > .track {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.kpi-progress-bar > .bar {
+    -fx-background-color: #10B981;
+    -fx-background-radius: 4px;
+    -fx-background-insets: 0;
+}
+
+.kpi-progress-solar > .bar {
+    -fx-background-color: #F59E0B;
+}
+
+.kpi-progress-battery > .bar {
+    -fx-background-color: #3B82F6;
+}
+
+.kpi-progress-grid > .bar {
+    -fx-background-color: #475569;
+}
+
+/* ==================== ENERGY FLOW VISUALIZER ==================== */
+
+.flow-canvas {
+    -fx-background-color: linear-gradient(to bottom right, #FAFCFF, #F8FAFC);
+    -fx-background-radius: 14px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1;
+}
+
+.flow-canvas-blackout {
+    -fx-background-color: linear-gradient(to bottom right, #FFF5F5, #F8FAFC);
+    -fx-border-color: #FECACA;
+}
+
+.flow-node-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1.5;
+    -fx-padding: 11 13 11 13;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);
+}
+
+.flow-node-solar {
+    -fx-border-color: #FDE68A;
+}
+
+.flow-node-battery {
+    -fx-border-color: #BFDBFE;
+}
+
+.flow-node-home {
+    -fx-border-color: #A7F3D0;
+}
+
+.flow-node-grid {
+    -fx-border-color: #CBD5E1;
+}
+
+.flow-node-offline {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #EF4444;
+    -fx-border-width: 2;
+    -fx-opacity: 0.90;
+}
+
+.flow-node-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.flow-node-kw {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.flow-node-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.flow-chip {
+    -fx-background-color: rgba(255, 255, 255, 0.96);
+    -fx-background-radius: 14px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 6, 0, 0, 1);
+}
+
+.flow-chip-solar {
+    -fx-border-color: #FCD34D;
+    -fx-text-fill: #B45309;
+}
+
+.flow-chip-battery {
+    -fx-border-color: #93C5FD;
+    -fx-text-fill: #1D4ED8;
+}
+
+.flow-chip-grid {
+    -fx-border-color: #94A3B8;
+    -fx-text-fill: #334155;
+}
+
+/* ==================== BATTERY GAUGE & SLIDER ==================== */
+
+.battery-percent-big {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.reserve-slider {
+    -fx-padding: 4 2 2 2;
+}
+
+.reserve-slider .track {
+    -fx-background-color: #E2E8F0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-pref-height: 6px;
+    -fx-padding: 0.25em;
+}
+
+.reserve-slider .thumb {
+    -fx-background-color: #3B82F6;
+    -fx-background-radius: 9px;
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 2.5px;
+    -fx-border-radius: 9px;
+    -fx-pref-width: 18px;
+    -fx-pref-height: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.35), 6, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.reserve-slider .thumb:hover {
+    -fx-background-color: #2563EB;
+}
+
+.reserve-slider .axis {
+    -fx-tick-label-fill: #64748B;
+    -fx-tick-label-font-size: 10px;
+}
+
+/* ==================== TOAST BANNER ==================== */
+
+.toast-banner {
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1;
+    -fx-padding: 10 14 10 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 10, 0, 0, 2);
+}
+
+.toast-info {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+}
+
+.toast-success {
+    -fx-background-color: #ECFDF5;
+    -fx-border-color: #A7F3D0;
+}
+
+.toast-warning {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: #FDE68A;
+}
+
+.toast-error {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FCA5A5;
+}
+
+.toast-title {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.toast-message {
+    -fx-font-size: 12px;
+    -fx-text-fill: #334155;
+}
+
+/* ==================== APPLIANCE CARDS ==================== */
+
+.appliance-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.035), 8, 0, 0, 2);
+}
+
+.appliance-card-on {
+    -fx-border-color: #A7F3D0;
+    -fx-background-color: linear-gradient(to bottom right, #FFFFFF, #F7FEFB);
+}
+
+.appliance-card-shed {
+    -fx-border-color: #FCA5A5;
+    -fx-background-color: #FFFBFB;
+}
+
+.appliance-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.appliance-power {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.badge-critical {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DC2626;
+}
+
+.badge-non-critical {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+}
+
+.state-pill-on {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #047857;
+    -fx-background-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.state-pill-off {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #64748B;
+    -fx-background-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.state-pill-shed {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #DC2626;
+    -fx-background-radius: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+/* ==================== LIVE 24H AREA CHART ==================== */
+
+.energy-chart {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 0 0;
+}
+
+.energy-chart .chart-plot-background {
+    -fx-background-color: #FAFCFF;
+}
+
+.energy-chart .chart-vertical-grid-lines {
+    -fx-stroke: #EEF2F6;
+}
+
+.energy-chart .chart-horizontal-grid-lines {
+    -fx-stroke: #E2E8F0;
+}
+
+.energy-chart .axis {
+    -fx-tick-label-fill: #64748B;
+    -fx-tick-label-font-size: 11px;
+}
+
+.energy-chart .axis-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.energy-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 6 0 0 0;
+}
+
+.energy-chart .chart-legend-item {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11.5px;
+}
+
+/* Series 0: Solar Production (#F59E0B) */
+.energy-chart .default-color0.chart-series-area-line {
+    -fx-stroke: #F59E0B;
+    -fx-stroke-width: 2.4px;
+}
+.energy-chart .default-color0.chart-series-area-fill {
+    -fx-fill: rgba(245, 158, 11, 0.18);
+}
+.energy-chart .default-color0.chart-area-symbol {
+    -fx-background-color: #F59E0B, #FFFFFF;
+}
+
+/* Series 1: Home Load (#10B981) */
+.energy-chart .default-color1.chart-series-area-line {
+    -fx-stroke: #10B981;
+    -fx-stroke-width: 2.4px;
+}
+.energy-chart .default-color1.chart-series-area-fill {
+    -fx-fill: rgba(16, 185, 129, 0.14);
+}
+.energy-chart .default-color1.chart-area-symbol {
+    -fx-background-color: #10B981, #FFFFFF;
+}
+
+/* Series 2: Battery Output (#3B82F6) */
+.energy-chart .default-color2.chart-series-area-line {
+    -fx-stroke: #3B82F6;
+    -fx-stroke-width: 2.2px;
+}
+.energy-chart .default-color2.chart-series-area-fill {
+    -fx-fill: rgba(59, 130, 246, 0.14);
+}
+.energy-chart .default-color2.chart-area-symbol {
+    -fx-background-color: #3B82F6, #FFFFFF;
+}
+
+/* Series 3: Grid Import (#475569) */
+.energy-chart .default-color3.chart-series-area-line {
+    -fx-stroke: #475569;
+    -fx-stroke-width: 2.0px;
+}
+.energy-chart .default-color3.chart-series-area-fill {
+    -fx-fill: rgba(71, 85, 105, 0.12);
+}
+.energy-chart .default-color3.chart-area-symbol {
+    -fx-background-color: #475569, #FFFFFF;
+}
+
+/* ==================== EVENT LOG ==================== */
+
+.event-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.event-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+}
+
+.event-list .list-cell:filled:selected {
+    -fx-background-color: transparent;
+}
+
+.event-row {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-padding: 8 11 8 11;
+}
+
+.event-time {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #64748B;
+    -fx-font-weight: bold;
+}
+
+.event-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.event-msg {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #475569;
+}
+
+.event-chip {
+    -fx-background-radius: 6px;
+    -fx-padding: 2 6 2 6;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.event-chip-info {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1D4ED8;
+}
+
+.event-chip-success {
+    -fx-background-color: #D1FAE5;
+    -fx-text-fill: #047857;
+}
+
+.event-chip-warning {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #B45309;
+}
+
+.event-chip-error {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #DC2626;
+}
+
+/* ==================== FORMS & DIALOGS ==================== */
+
+.form-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.form-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.text-field,
+.combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #10B981;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.18), 6, 0, 0, 0);
+}
+
+.combo-box > .list-cell {
+    -fx-padding: 0 4 0 4;
+    -fx-text-fill: #1E293B;
+}
+
+.form-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DC2626;
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FECACA;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8 10 8 10;
+}
+
+/* ==================== ANALYTICS TABLES / ROWS ==================== */
+
+.analytics-row {
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+}
+
+.analytics-row-highlight {
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: #ECFDF5;
+    -fx-background-radius: 10px;
+    -fx-border-color: #A7F3D0;
+    -fx-border-radius: 10px;
+}
+
+.analytics-val {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.analytics-val-green {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #047857;
+}
+
+.separator *.line {
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1 0 0 0;
+}

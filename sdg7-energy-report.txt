@@ -1,0 +1,19 @@
+============================================================
+  SMART HOME ENERGY & SOLAR MANAGER — UN SDG 7 REPORT
+============================================================
+Simulation Time   : Day 1, 06:00 (0 hours simulated)
+Weather / Grid    : SUNNY | Grid Online (Flat Rate: 2.00 EGP/kWh)
+
+--- UN SDG 7 Clean Energy & Carbon Impact ---
+Clean Energy Share    : 0.0%
+Clean Energy Delivered: 0.00 kWh (Solar 0.00 + Battery 0.00)
+Total Home Demand Met : 0.00 kWh
+CO2 Emissions Avoided : 0.00 kg (Factor: 0.500 kg CO2/kWh)
+
+--- Energy & Flat-Rate Financial Summary ---
+Solar Produced        : 0.00 kWh (Curtailed: 0.00 kWh)
+Grid Imported         : 0.00 kWh (Home: 0.00 + Recharge: 0.00)
+Bill Without Solar    : 0.00 EGP
+Actual Grid Cost      : 0.00 EGP
+Total Cost Saved      : 0.00 EGP (30-Day Est: 0 EGP/mo)
+Battery SOC           : 80.0% (6.40 / 8.00 kWh)

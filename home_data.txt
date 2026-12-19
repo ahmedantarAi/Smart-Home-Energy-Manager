@@ -1,0 +1,35 @@
+# SMART-HOME-SAVE-V1
+solarCap=4.0
+solarEff=0.85
+solarActive=true
+batCap=8.0
+batCharge=6.4
+batReserve=65.0
+batMaxOut=3.0
+batMaxChg=2.0
+batEff=0.95
+batActive=true
+gridMax=8.0
+gridPrice=2.0
+gridUsed=0.0
+hour=12
+day=1
+totalHours=0
+weather=SUNNY
+blackout=false
+co2Factor=0.5
+totalSolarProduced=0.0
+totalSolarToHome=0.0
+totalSolarToBat=0.0
+totalBatToHome=0.0
+totalGridToHome=0.0
+totalGridToBat=0.0
+totalCurtailed=0.0
+APPLIANCE|CRITICAL|APP-REF|Refrigerator|0.18|true|false
+APPLIANCE|CRITICAL|APP-LGT|Lighting|0.15|true|false
+APPLIANCE|CRITICAL|APP-WIF|Wi-Fi Router|0.02|true|false
+APPLIANCE|NON_CRITICAL|APP-TV|Television|0.10|true|false
+APPLIANCE|NON_CRITICAL|APP-AC|Air Conditioner|1.50|true|false
+APPLIANCE|NON_CRITICAL|APP-WH|Water Heater|2.00|false|false
+APPLIANCE|NON_CRITICAL|APP-WM|Washing Machine|0.50|true|false
+APPLIANCE|NON_CRITICAL|APP-MW|Microwave|1.20|true|false
