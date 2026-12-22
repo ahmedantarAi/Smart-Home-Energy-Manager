@@ -2,7 +2,7 @@
 
 > 🏆 **Best Project Award Winner** — Object-Oriented Programming (`CCS2303`), AASTMT CCIT (Fall 2026)
 
-**EcoPulse** is a modular, **18-class Java 17 & JavaFX** smart-home energy management simulator aligned with **UN SDG 7 (Affordable and Clean Energy)**. It models a full 24-hour residential microgrid combining rooftop solar PV, an LFP battery bank with reserve protection, and the national grid—complete with automated blackout load shedding, atomic state persistence, a 12-option CLI, and an interactive dashboard.
+**EcoPulse** is a modular, **18-class Java 21 & JavaFX 21** smart-home energy management simulator aligned with **UN SDG 7 (Affordable and Clean Energy)**. It models a full 24-hour residential microgrid combining rooftop solar PV, an LFP battery bank with reserve protection, and the national grid—complete with automated blackout load shedding, atomic state persistence, a 12-option CLI, and an interactive dashboard.
 
 ## System Architecture & Specifications
 
@@ -16,8 +16,8 @@
 
 ## Tech Stack
 
-- **Language:** Pure Java 17
-- **UI:** JavaFX + 12-option Interactive CLI
+- **Language:** Pure Java 21
+- **UI:** JavaFX 21 + 12-option Interactive CLI
 - **Build & Testing:** Apache Maven, JUnit 5
 
 ## Quick Start
