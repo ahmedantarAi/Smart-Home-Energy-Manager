@@ -58,10 +58,11 @@ export function parseHomeData(rawText: string): Partial<EnergyState> {
     if (line.startsWith('APPLIANCE|')) {
       const p = line.split('|');
       if (p.length < 6) throw new Error(`Malformed appliance line: ${line}`);
+      const kw = Number(p[4]);
       appliances.push({
         id: p[2].trim(),
         name: p[3].trim(),
-        ratedPowerKw: Number(p[4]),
+        ratedPowerKw: Number.isFinite(kw) && kw >= 0 ? kw : 0,
         critical: p[1].trim() === 'CRITICAL',
         active: p[5].trim() === 'true',
         autoDisconnected: p.length >= 7 ? p[6].trim() === 'true' : false,
@@ -85,11 +86,13 @@ export function parseHomeData(rawText: string): Partial<EnergyState> {
   const weather: WeatherType =
     weatherRaw === 'CLOUDY' || weatherRaw === 'RAINY' ? weatherRaw : 'SUNNY';
 
-  const batCap = num('batCap', 'BATTERY_CAPACITY_KWH', 8.0);
-  const batCharge =
-    kv.batCharge !== undefined
-      ? Number(kv.batCharge)
-      : batCap * (num('BATTERY_SOC_PERCENT', 'batSoc', 80.0) / 100);
+  const rawBatCap = num('batCap', 'BATTERY_CAPACITY_KWH', 8.0);
+  const batCap = Number.isFinite(rawBatCap) && rawBatCap > 0 ? rawBatCap : 8.0;
+  const fallbackBatCharge = batCap * (num('BATTERY_SOC_PERCENT', 'batSoc', 80.0) / 100);
+  const rawBatCharge = kv.batCharge !== undefined ? Number(kv.batCharge) : fallbackBatCharge;
+  const batCharge = Number.isFinite(rawBatCharge)
+    ? Math.max(0, Math.min(batCap, rawBatCharge))
+    : Math.max(0, Math.min(batCap, fallbackBatCharge));
 
   return {
     currentHour: Math.max(0, Math.min(23, Math.round(num('hour', 'CURRENT_HOUR', 12)))),
@@ -106,8 +109,8 @@ export function parseHomeData(rawText: string): Partial<EnergyState> {
     },
     battery: {
       capacityKwh: batCap,
-      currentChargeKwh: Math.max(0, Math.min(batCap, batCharge)),
-      socPercent: (batCharge / batCap) * 100,
+      currentChargeKwh: batCharge,
+      socPercent: batCap > 0 ? (batCharge / batCap) * 100 : 0,
       reservePercent: num('batReserve', 'BATTERY_RESERVE_PERCENT', 40.0),
       maxOutputKw: num('batMaxOut', 'BAT_MAX_OUT', 3.0),
       maxChargeRateKw: num('batMaxChg', 'BAT_MAX_CHG', 2.0),

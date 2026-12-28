@@ -9,4 +9,6 @@ build/
 *.mp4
 *.mov
 *.tmp
+*.tsbuildinfo
+sdg7-energy-report.txt
 .DS_Store

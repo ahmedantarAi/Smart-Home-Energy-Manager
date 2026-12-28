@@ -4,7 +4,7 @@ solarEff=0.85
 solarActive=true
 batCap=8.0
 batCharge=6.4
-batReserve=65.0
+batReserve=40.0
 batMaxOut=3.0
 batMaxChg=2.0
 batEff=0.95
@@ -12,7 +12,7 @@ batActive=true
 gridMax=8.0
 gridPrice=2.0
 gridUsed=0.0
-hour=12
+hour=6
 day=1
 totalHours=0
 weather=SUNNY
@@ -31,5 +31,5 @@ APPLIANCE|CRITICAL|APP-WIF|Wi-Fi Router|0.02|true|false
 APPLIANCE|NON_CRITICAL|APP-TV|Television|0.10|true|false
 APPLIANCE|NON_CRITICAL|APP-AC|Air Conditioner|1.50|true|false
 APPLIANCE|NON_CRITICAL|APP-WH|Water Heater|2.00|false|false
-APPLIANCE|NON_CRITICAL|APP-WM|Washing Machine|0.50|true|false
-APPLIANCE|NON_CRITICAL|APP-MW|Microwave|1.20|true|false
+APPLIANCE|NON_CRITICAL|APP-WM|Washing Machine|0.50|false|false
+APPLIANCE|NON_CRITICAL|APP-MW|Microwave|1.20|false|false

@@ -27,8 +27,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,15 +39,37 @@ import java.util.regex.Pattern;
 public class WebBridgeServer {
 
     private static final int DEFAULT_PORT = 8080;
+    private static final int MAX_BODY_BYTES = 256 * 1024;
     private static final File SAVE_FILE = new File("home_data.txt");
     private static final File REPORT_FILE = new File("sdg7-energy-report.txt");
 
     private final Object lock = new Object();
+    private final Set<String> allowedOrigins;
     private SmartHome smartHome;
     private int customApplianceCounter = 100;
 
     public WebBridgeServer() {
+        this(DEFAULT_PORT);
+    }
+
+    public WebBridgeServer(int port) {
+        this.allowedOrigins = buildAllowedOrigins(port);
         this.smartHome = loadInitialHome();
+    }
+
+    private static Set<String> buildAllowedOrigins(int port) {
+        Set<String> origins = new HashSet<String>();
+        origins.add("http://localhost:5173");
+        origins.add("http://127.0.0.1:5173");
+        origins.add("http://localhost:8080");
+        origins.add("http://127.0.0.1:8080");
+        origins.add("http://localhost:" + port);
+        origins.add("http://127.0.0.1:" + port);
+        return Collections.unmodifiableSet(origins);
+    }
+
+    private boolean isAllowedOrigin(String origin) {
+        return origin != null && allowedOrigins.contains(origin.trim());
     }
 
     private static SmartHome loadInitialHome() {
@@ -67,7 +91,7 @@ public class WebBridgeServer {
 
     public static void main(String[] args) throws IOException {
         int port = resolvePort(args);
-        WebBridgeServer bridge = new WebBridgeServer();
+        WebBridgeServer bridge = new WebBridgeServer(port);
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.createContext("/api/", bridge.new ApiHandler());
         server.setExecutor(Executors.newFixedThreadPool(4));
@@ -107,16 +131,20 @@ public class WebBridgeServer {
     private final class ApiHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-            addCorsHeaders(exchange.getResponseHeaders());
+            String origin = exchange.getRequestHeaders().getFirst("Origin");
+            addCorsHeaders(exchange.getResponseHeaders(), origin);
             String method = exchange.getRequestMethod();
             if ("OPTIONS".equalsIgnoreCase(method)) {
+                if (origin != null && !isAllowedOrigin(origin)) {
+                    sendJson(exchange, 403, "{\"error\":\"Origin not allowed\"}");
+                    return;
+                }
                 exchange.sendResponseHeaders(204, -1);
                 exchange.close();
                 return;
             }
 
             String path = exchange.getRequestURI().getPath();
-            String body = readBody(exchange.getRequestBody());
 
             try {
                 String responseJson;
@@ -133,11 +161,32 @@ public class WebBridgeServer {
                     return;
                 }
 
+                if (origin != null && !isAllowedOrigin(origin)) {
+                    sendJson(exchange, 403, "{\"error\":\"Origin not allowed\"}");
+                    return;
+                }
+
+                String contentLengthHeader = exchange.getRequestHeaders().getFirst("Content-Length");
+                if (contentLengthHeader != null) {
+                    try {
+                        if (Long.parseLong(contentLengthHeader.trim()) > MAX_BODY_BYTES) {
+                            sendJson(exchange, 413, "{\"error\":\"Payload too large (max 256 KB)\"}");
+                            return;
+                        }
+                    } catch (NumberFormatException ignored) {
+                        // fall through to streaming byte cap in readBody
+                    }
+                }
+
+                String body = readBody(exchange.getRequestBody());
+
                 synchronized (lock) {
                     responseJson = dispatchPost(path, body);
                     autoSave(path);
                 }
                 sendJson(exchange, 200, responseJson);
+            } catch (PayloadTooLargeException ex) {
+                sendJson(exchange, 413, "{\"error\":" + jsonString(ex.getMessage()) + "}");
             } catch (IllegalArgumentException ex) {
                 sendJson(exchange, 400, "{\"error\":" + jsonString(ex.getMessage()) + "}");
             } catch (Exception ex) {
@@ -577,10 +626,19 @@ public class WebBridgeServer {
         }
     }
 
-    private static void addCorsHeaders(Headers headers) {
-        headers.set("Access-Control-Allow-Origin", "*");
-        headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-        headers.set("Access-Control-Allow-Headers", "Content-Type");
+    private static final class PayloadTooLargeException extends IOException {
+        PayloadTooLargeException(String message) {
+            super(message);
+        }
+    }
+
+    private void addCorsHeaders(Headers headers, String origin) {
+        headers.set("Vary", "Origin");
+        if (isAllowedOrigin(origin)) {
+            headers.set("Access-Control-Allow-Origin", origin.trim());
+            headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+            headers.set("Access-Control-Allow-Headers", "Content-Type");
+        }
         headers.set("Content-Type", "application/json; charset=UTF-8");
     }
 
@@ -595,8 +653,13 @@ public class WebBridgeServer {
     private static String readBody(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[4096];
+        int total = 0;
         int n;
         while ((n = in.read(buf)) != -1) {
+            total += n;
+            if (total > MAX_BODY_BYTES) {
+                throw new PayloadTooLargeException("Payload too large (max 256 KB)");
+            }
             out.write(buf, 0, n);
         }
         return new String(out.toByteArray(), StandardCharsets.UTF_8);
