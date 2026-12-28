@@ -67,7 +67,7 @@ export const PRESENTATION_SLIDES: PresentationSlide[] = [
     ],
     classPills: ['SmartHome', 'SolarPanel', 'BatteryBank', 'GridConnection', 'Appliance'],
     stats: [
-      { label: 'Architecture', value: '16 Classes', accent: 'neutral' },
+      { label: 'Architecture', value: '32 Java Classes', accent: 'neutral' },
       { label: 'OOP Pillars', value: '8 / 8 Covered', accent: 'battery' },
       { label: 'UN Goal', value: 'SDG 7 Clean Energy', accent: 'solar' },
     ],
@@ -255,19 +255,19 @@ export const PRESENTATION_SLIDES: PresentationSlide[] = [
     index: 7,
     code: '08',
     eyebrow: 'EXCEPTION HANDLING, FILE I/O & TESTING',
-    title: 'Checked Safety Guards, Atomic Saves & 16 Unit Tests',
+    title: 'Checked Safety Guards, Atomic Saves & 8 Unit Tests',
     subtitle:
       'Custom checked exceptions prevent unsafe electrical loads while atomic text persistence safeguards every session.',
     bullets: [
       'OverloadException blocks appliance toggles or grid imports above the 8.0 kW meter cap',
       'BatteryDepletedException flags total off-grid exhaustion if solar and storage hit zero',
-      'HomeFileManager validates files before mutating state and passes all 16 JUnit 5 tests',
+      'HomeFileManager validates files before mutating state and passes all 8 JUnit 5 tests',
     ],
     classPills: ['OverloadException', 'BatteryDepletedException', 'HomeFileManager', 'SmartHomeTest'],
     stats: [
       { label: 'Save File', value: 'home_data.txt', accent: 'neutral' },
       { label: 'SDG Report', value: 'sdg7-energy-report.txt', accent: 'solar' },
-      { label: 'JUnit 5 Suite', value: '16 / 16 Passing', accent: 'battery' },
+      { label: 'JUnit 5 Suite', value: '8 / 8 Passing', accent: 'battery' },
     ],
     attribution: 'Member 4 · Ahmed (Exceptions, File I/O & QA Suite)',
     cameraPos: [14.2, 4.8, 9.2],

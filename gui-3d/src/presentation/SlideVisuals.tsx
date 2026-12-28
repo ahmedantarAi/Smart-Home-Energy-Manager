@@ -422,7 +422,7 @@ export function SlideVisuals({ slideIndex, template, simState }: SlideVisualsPro
     );
   }
 
-  // Slide 8: Exceptions, Atomic File I/O & 16/16 JUnit 5 Pass
+  // Slide 8: Exceptions, Atomic File I/O & 8/8 JUnit 5 Pass
   if (slideIndex === 7) {
     return (
       <svg viewBox="0 0 640 164" className="pres-visual-svg" role="img" aria-label="Exceptions, File I/O and JUnit 5 Verification">
@@ -481,7 +481,7 @@ export function SlideVisuals({ slideIndex, template, simState }: SlideVisualsPro
           JUNIT 5 VERIFIED
         </text>
         <text x="541" y="136" textAnchor="middle" fill={p.ink} fontSize="15" fontWeight="700" fontFamily="Inter, sans-serif">
-          16 / 16 PASS
+          8 / 8 PASS
         </text>
       </svg>
     );

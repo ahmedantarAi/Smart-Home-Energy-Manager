@@ -11,6 +11,11 @@ import com.smarthome.model.SolarPanel;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Scanner;
@@ -26,55 +31,74 @@ public final class HomeFileManager {
         if (home == null || file == null) {
             throw new IllegalArgumentException("SmartHome and destination file must not be null.");
         }
-        File parent = file.getParentFile();
-        if (parent != null && !parent.exists() && !parent.mkdirs()) {
-            throw new IOException("Could not create directory: " + parent.getPath());
+        Path targetPath = file.toPath().toAbsolutePath().normalize();
+        Path parentDir = targetPath.getParent();
+        if (parentDir != null && !Files.exists(parentDir)) {
+            Files.createDirectories(parentDir);
         }
 
         SolarPanel solar = home.getSolarPanel();
         BatteryBank bat = home.getBatteryBank();
         GridConnection grid = home.getGridConnection();
 
-        // try-with-resources closes PrintWriter automatically
-        try (PrintWriter out = new PrintWriter(file, "UTF-8")) {
-            out.println(HEADER);
-            out.println("solarCap=" + solar.getMaxCapacityKw());
-            out.println("solarEff=" + solar.getEfficiency());
-            out.println("solarActive=" + solar.isActive());
-            out.println("batCap=" + bat.getCapacityKwh());
-            out.println("batCharge=" + bat.getCurrentChargeKwh());
-            out.println("batReserve=" + bat.getReservePercentage());
-            out.println("batMaxOut=" + bat.getMaxOutputKw());
-            out.println("batMaxChg=" + bat.getMaxChargeRateKw());
-            out.println("batEff=" + bat.getEfficiency());
-            out.println("batActive=" + bat.isActive());
-            out.println("gridMax=" + grid.getMaxMeterLoadKw());
-            out.println("gridPrice=" + grid.getPricePerKwh());
-            out.println("gridUsed=" + grid.getTotalGridUsedKwh());
-            out.println("hour=" + home.getCurrentHour());
-            out.println("day=" + home.getDayNumber());
-            out.println("totalHours=" + home.getTotalSimulatedHours());
-            out.println("weather=" + home.getCurrentWeather());
-            out.println("blackout=" + home.isBlackoutMode());
-            out.println("co2Factor=" + home.getCo2FactorKgPerKwh());
-            out.println("totalSolarProduced=" + home.getTotalSolarProducedKwh());
-            out.println("totalSolarToHome=" + home.getTotalSolarToHomeKwh());
-            out.println("totalSolarToBat=" + home.getTotalSolarToBatteryKwh());
-            out.println("totalBatToHome=" + home.getTotalBatteryToHomeKwh());
-            out.println("totalGridToHome=" + home.getTotalGridToHomeKwh());
-            out.println("totalGridToBat=" + home.getTotalGridToBatteryKwh());
-            out.println("totalCurtailed=" + home.getTotalCurtailedSolarKwh());
+        Path tempFile = Files.createTempFile(parentDir, "." + targetPath.getFileName() + "-", ".tmp");
+        boolean moved = false;
+        try {
+            // Write to sibling temp file first, then atomically move into place
+            try (PrintWriter out = new PrintWriter(
+                    Files.newBufferedWriter(tempFile, StandardCharsets.UTF_8))) {
+                out.println(HEADER);
+                out.println("solarCap=" + solar.getMaxCapacityKw());
+                out.println("solarEff=" + solar.getEfficiency());
+                out.println("solarActive=" + solar.isActive());
+                out.println("batCap=" + bat.getCapacityKwh());
+                out.println("batCharge=" + bat.getCurrentChargeKwh());
+                out.println("batReserve=" + bat.getReservePercentage());
+                out.println("batMaxOut=" + bat.getMaxOutputKw());
+                out.println("batMaxChg=" + bat.getMaxChargeRateKw());
+                out.println("batEff=" + bat.getEfficiency());
+                out.println("batActive=" + bat.isActive());
+                out.println("gridMax=" + grid.getMaxMeterLoadKw());
+                out.println("gridPrice=" + grid.getPricePerKwh());
+                out.println("gridUsed=" + grid.getTotalGridUsedKwh());
+                out.println("hour=" + home.getCurrentHour());
+                out.println("day=" + home.getDayNumber());
+                out.println("totalHours=" + home.getTotalSimulatedHours());
+                out.println("weather=" + home.getCurrentWeather());
+                out.println("blackout=" + home.isBlackoutMode());
+                out.println("co2Factor=" + home.getCo2FactorKgPerKwh());
+                out.println("totalSolarProduced=" + home.getTotalSolarProducedKwh());
+                out.println("totalSolarToHome=" + home.getTotalSolarToHomeKwh());
+                out.println("totalSolarToBat=" + home.getTotalSolarToBatteryKwh());
+                out.println("totalBatToHome=" + home.getTotalBatteryToHomeKwh());
+                out.println("totalGridToHome=" + home.getTotalGridToHomeKwh());
+                out.println("totalGridToBat=" + home.getTotalGridToBatteryKwh());
+                out.println("totalCurtailed=" + home.getTotalCurtailedSolarKwh());
 
-            // save type tag so load restores exact CriticalAppliance or NonCriticalAppliance subclass
-            for (Appliance a : home.getAppliances()) {
-                String type = a.isCritical() ? "CRITICAL" : "NON_CRITICAL";
-                String cleanName = a.getName().replace("|", " ").replace("\n", " ");
-                out.printf(Locale.US, "APPLIANCE|%s|%s|%s|%.2f|%b|%b%n",
-                        type, a.getId(), cleanName, a.getRatedPowerKw(),
-                        a.isActive(), a.isAutoDisconnected());
+                // save type tag so load restores exact CriticalAppliance or NonCriticalAppliance subclass
+                for (Appliance a : home.getAppliances()) {
+                    String type = a.isCritical() ? "CRITICAL" : "NON_CRITICAL";
+                    String cleanName = a.getName().replace("|", " ").replace("\n", " ");
+                    out.printf(Locale.US, "APPLIANCE|%s|%s|%s|%.2f|%b|%b%n",
+                            type, a.getId(), cleanName, a.getRatedPowerKw(),
+                            a.isActive(), a.isAutoDisconnected());
+                }
+                out.flush();
+                if (out.checkError()) {
+                    throw new IOException("Failed to write save file: " + file.getPath());
+                }
             }
-            if (out.checkError()) {
-                throw new IOException("Failed to write save file: " + file.getPath());
+
+            try {
+                Files.move(tempFile, targetPath,
+                        StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException ex) {
+                Files.move(tempFile, targetPath, StandardCopyOption.REPLACE_EXISTING);
+            }
+            moved = true;
+        } finally {
+            if (!moved) {
+                Files.deleteIfExists(tempFile);
             }
         }
     }

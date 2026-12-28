@@ -165,7 +165,7 @@ public class SimulationController {
         try {
             HourlySnapshot snapshot = smartHome.simulateHour();
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             if (snapshot != null && !snapshot.getShedApplianceNames().isEmpty()) {
                 notifyUser(ToastBanner.Severity.WARNING,
                         "Automatic Load Shedding Activated",
@@ -175,7 +175,7 @@ public class SimulationController {
         } catch (BatteryDepletedException ex) {
             pause();
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             String msg = formatUserFriendlyError(ex);
             notifyUser(ToastBanner.Severity.ERROR, "Total Shutdown — Battery Depleted", msg);
             if (criticalAlertHandler != null) {
@@ -186,12 +186,12 @@ public class SimulationController {
                 pause();
             }
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.ERROR, "Electrical Capacity Overload", formatUserFriendlyError(ex));
         } catch (Exception ex) {
             pause();
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.ERROR, "Simulation Error", formatUserFriendlyError(ex));
         }
     }
@@ -226,7 +226,7 @@ public class SimulationController {
         try {
             smartHome.triggerBlackout(active);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             if (active) {
                 notifyUser(ToastBanner.Severity.ERROR, "Grid Power Cut Simulated",
                         "National grid is OFFLINE. Non-critical appliances were automatically switched off and battery backup reserve is unlocked.");
@@ -251,16 +251,16 @@ public class SimulationController {
         try {
             smartHome.toggleAppliance(id, turnOn);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             return true;
         } catch (OverloadException ex) {
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.ERROR, "Load Capacity Protection", formatUserFriendlyError(ex));
             return false;
         } catch (Exception ex) {
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.WARNING, "Appliance Update Rejected", formatUserFriendlyError(ex));
             return false;
         }
@@ -274,7 +274,7 @@ public class SimulationController {
                     : new NonCriticalAppliance(uniqueId, name, ratedPowerKw);
             smartHome.addAppliance(appliance);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.SUCCESS, "Appliance Added",
                     String.format(Locale.US, "Added \"%s\" (%.2f kW, %s). Toggle it ON when ready.",
                             appliance.getName(), appliance.getRatedPowerKw(),
@@ -290,14 +290,14 @@ public class SimulationController {
         try {
             Appliance updated = smartHome.updateAppliance(id, newName, newRatedPowerKw, critical);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.SUCCESS, "Appliance Updated",
                     String.format(Locale.US, "Saved changes to \"%s\" (%.2f kW).",
                             updated.getName(), updated.getRatedPowerKw()));
             return true;
         } catch (OverloadException ex) {
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.ERROR, "Load Capacity Protection", formatUserFriendlyError(ex));
             return false;
         } catch (Exception ex) {
@@ -310,7 +310,7 @@ public class SimulationController {
         try {
             Appliance cloned = smartHome.cloneAppliance(id);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.SUCCESS, "Appliance Cloned",
                     String.format(Locale.US, "Created deep copy \"%s\" (ID: %s, initially OFF).",
                             cloned.getName(), cloned.getId()));
@@ -326,7 +326,7 @@ public class SimulationController {
             Appliance existing = smartHome.findApplianceById(id);
             boolean removed = smartHome.removeAppliance(id);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             if (removed) {
                 String name = (existing != null) ? existing.getName() : id;
                 notifyUser(ToastBanner.Severity.INFO, "Appliance Removed",
@@ -343,7 +343,7 @@ public class SimulationController {
         try {
             Appliance shed = smartHome.applyEcoMode();
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             if (shed != null) {
                 notifyUser(ToastBanner.Severity.SUCCESS, "Smart Eco Mode Applied",
                         String.format(Locale.US, "Turned off heaviest non-critical appliance: \"%s\" (%.2f kW saved).",
@@ -364,7 +364,7 @@ public class SimulationController {
             smartHome.updateSettings(solarCap, solarEff, batCap, batRes, batMaxOut, batMaxChg,
                     gridMaxLoad, flatPricePerKwh, co2Factor);
             syncAllFromModel();
-        saveToDefaultFile();
+            saveToDefaultFile();
             notifyUser(ToastBanner.Severity.SUCCESS, "System Settings Applied",
                     "Updated solar array, battery storage, grid meter, and flat-rate pricing.");
             return true;
